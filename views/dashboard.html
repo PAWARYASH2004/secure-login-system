@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h2>Dashboard</h2>
+
+    <p>
+        Welcome! You are logged in successfully.
+    </p>
+
+    <button onclick="logout()">
+        Logout
+    </button>
+
+</div>
+
+<script>
+
+async function logout() {
+
+    try {
+
+        const response = await fetch('/auth/logout');
+
+        const result = await response.json();
+
+        alert(result.message);
+
+        window.location.href = 'login.html';
+
+    } catch (error) {
+
+        console.error(error);
+
+        alert('Logout failed');
+    }
+}
+
+</script>
+
+</body>
+</html>
